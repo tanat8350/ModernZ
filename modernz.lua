@@ -9,6 +9,9 @@
 -- GNU Lesser General Public License v2.1 (LGPLv2.1).
 -- Full license: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
 
+-- stylua: ignore start
+package.path = mp.command_native({ "expand-path", "~~/ModernZ/?.lua;" }) .. package.path
+local my = require('my')
 local assdraw = require "mp.assdraw"
 local msg = require "mp.msg"
 local opt = require "mp.options"
@@ -2413,6 +2416,10 @@ layouts["default"] = function ()
         lo.geometry.an = 6
         lo.alpha[3] = 0
     end
+
+    my.pass(elements, state, lo, add_layout, chapter_skip_buttons, refX, refY, offset, user_opts, osc_styles)
+    my.move_playlist_button()
+    my.move_speed_button()
 end
 
 layouts["compact"] = function ()
